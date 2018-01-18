@@ -1,4 +1,4 @@
-## Setup the environment
+## Setup local environment
 
 ### Requirements
 
