@@ -2,12 +2,17 @@
 
 ### Requirements
 
+#### With Homebrew
 * [Homebrew](https://brew.sh/)
 * [Selenium](http://www.seleniumhq.org/)
-
+    ```
         $ brew install selenium-server-standalone
-
+    ```
 * A browser (Chrome or Firefox)
+
+#### With docker
+* [Docker](https://www.docker.com/community-edition#download)
+* [Selenium Images](https://github.com/SeleniumHQ/docker-selenium/)
 
 ### Write a test
 
@@ -33,10 +38,21 @@ describe('App', () => {
 ```
 $ rna serve public/ --port 8080
 ```
-* Start the selenium server
-```
-$ selenium-server -port 4444
-```
+* Start the selenium server  
+  * installed selenium server
+   ```
+   $ selenium-server -port 4444
+   ```
+  * docker version for mac os run chrome image: selenium/standalone-chrome (selenium/standalone-firefox also available)
+   ```
+   $ docker run -p 4444:4444 --add-host host-webserver:192.168.65.2 selenium/standalone-chrome
+   ```
+       then refer to host-webserver:port as to your app's local webserver in your tests
+   * or for docker under other OSs 
+   ```
+   $ docker run --network=host selenium/standalone-chrome
+   ```
+       then refer to localhost:port as to your app's local webserver in your tests
 * GoGoGo
 ```
 $ rna e2e test/e2e/app.js --url http://localhost:8080 --selenium.port 4444 --browser chrome
