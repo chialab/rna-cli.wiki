@@ -9,6 +9,10 @@
         $ brew install selenium-server-standalone
     ```
 * A browser (Chrome or Firefox)
+* A Selenium Web Driver for the browser (example for Chrome Selenium Web Driver):
+    ```
+        $ brew install chromedriver
+    ```
 
 #### With docker
 * [Docker](https://www.docker.com/community-edition#download)
