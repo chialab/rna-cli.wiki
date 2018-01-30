@@ -23,11 +23,10 @@ RNA is using the Nightwatch implementation of Mocha, so tests will look like:
 /* eslint-env mocha */
 
 describe('App', () => {
-    it('should render home page', (browser) => {
-        browser
+    it('should render home page', (client) => {
+        client
             .url(browser.launchUrl)
-            .waitForElementVisible('h1', 1000)
-            .assert.containsText('h1', 'Hello world!');
+            .expect.element('h1').text.to.equal('Hello world!');
     });
 });
 ```
