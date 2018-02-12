@@ -1,6 +1,6 @@
 ## Setup local environment
 
-### Requirements
+### Requirementss
 
 #### With Homebrew
 * [Homebrew](https://brew.sh/)
