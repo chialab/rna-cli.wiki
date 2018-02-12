@@ -1,6 +1,6 @@
 ## Setup local environment
 
-### Requirementss
+### Requirements
 
 #### With Homebrew
 * [Homebrew](https://brew.sh/)
@@ -39,7 +39,7 @@ describe('App', () => {
 
 * Start the application server
 ```
-$ rna serve public/ --port 8080
+$ rna start
 ```
 * Start the selenium server  
   * installed selenium server
@@ -58,5 +58,5 @@ $ rna serve public/ --port 8080
        then refer to localhost:port as to your app's local webserver in your tests
 * GoGoGo
 ```
-$ rna e2e test/e2e/app.js --url http://localhost:8080 --selenium.port 4444 --browser chrome
+rna e2e test/e2e/app.js --url http://localhost:3000 --selenium.port 4444 --browser chrome
 ```
