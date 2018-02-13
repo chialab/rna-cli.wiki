@@ -28,6 +28,8 @@ RNA is able to convert [browserslist](https://github.com/ai/browserslist) querie
 ```
 unless a different query is specified through the `--targets <query>` flag.
 
+A list of supported queries can be found [here](https://github.com/ai/browserslist#queries).
+
 ## Unit testing
 
 In order to launch **unit** tests in SauceLabs, run:
