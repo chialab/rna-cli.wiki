@@ -1,1 +1,1 @@
-Welcome to the rna-cli wiki!
+Welcome to the **RNA** cli wiki!
