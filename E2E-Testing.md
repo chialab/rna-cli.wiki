@@ -1,3 +1,5 @@
+> If you already have a [SauceLabs](https://saucelabs.com), maybe you would take a look to [Testing with SauceLabs](./Testing-with-SauceLabs) section.
+
 ## Setup local environment
 
 ### Requirements
