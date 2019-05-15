@@ -4,7 +4,7 @@ A module project is indicated for JS libraries and/or NPM modules.
 
 ### The package.json
 
-The package.json file is the manifest of the whole project. It contains all informations that RNA can use to build, serve and test the project.
+The package.json file is the manifest of the whole project.
 
 #### `package.directories.src`
 
