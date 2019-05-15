@@ -6,21 +6,21 @@ A WebApp project is indicated to generate and distribute Web applications.
 
 The package.json file is the manifest of the whole project. It contains all informations that RNA can use to build, serve and test the project.
 
-#### `package.directories.src`
+#### `directories.src`
 
 This entry specify the location of the source folder. RNA uses this setting to detect which files needs source maps generation, coverage reports and linting. The proposed value for this entry is `src`.
 
-#### `package.directories.test`
+#### `directories.test`
 
 This represent the root path for test files. When no arguments are passed to the `unit` command, RNA uses this folder to search for specs. The proposed value for this entry is `test`.
 
-#### `package.directories.public`
+#### `directories.public`
 
 This is the distribution path for the `build` task, and the base path served by the `serve` command. The proposed value for this entry is `public`.
 
-#### `package.lib`
+#### `lib`
 
-The entry source file for the module. When running `build` without arguments, RNA uses this file to build and bundle the whole project into the `package.directories.public` path. The proposed value for this entry is `src/index.html`.
+The entry source file for the module. When running `build` without arguments, RNA uses this file to build and bundle the whole project into the `directories.public` path. The proposed value for this entry is `src/index.html`.
 
 ### FileSystem
 
@@ -30,15 +30,15 @@ A WebApp project (generally) has the following structure in the file system:
 /node_modules     # Where npm/yarn stores project dependencies. IGNORED in git.
 
 # SOURCE FILES
-/src              # The source path referenced by `package.directories.src`. IGNORED when publishing to NPM.
-  /index.html     # The source file entry referenced by `package.lib`.
+/src              # The source path referenced by `directories.src`. IGNORED when publishing to NPM.
+  /index.html     # The source file entry referenced by `lib`.
 
 # DISTRIBUTION FILES
 /public           # The distribution path. IGNORED in git. 
   /index.html
 
 # TEST FILES
-/test             # The test path referenced by `package.directories.test`. IGNORED when publishing to NPM.
+/test             # The test path referenced by `directories.test`. IGNORED when publishing to NPM.
   /test.spec.js
 
 # NPM/YARN STUFF
