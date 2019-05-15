@@ -12,6 +12,19 @@ All scripts will be transpiled when building JS files.
 ### JSX
 JSX syntax is supported as well, defining pragma via the `--jsx.pragma`, `--jsx.pragmaFrag` and `--jsx.module` (in order to automatically import pragma from the specified module) options. By default, it will automatically use the `@dnajs/idom` module and pragma.
 
+Files with `.jsx` extension can contains only JSX statements, and they will transpiled to an default exported function which returns that statements.
+
+in:
+```js
+<div>Hello</div>
+```
+out:
+```js
+export default function() {
+    return h('div', null, 'hello');
+}
+```
+
 ### TypeScript
 RNA adds support for TypeScript transpiling for `.ts` and `.tsx` files. It uses the official typescript module, in order to properly run type checking before building.
 
@@ -91,7 +104,7 @@ Rollup will copy the referenced asset in the `path/to/dist/asset` directory.
 
 ### Import CSS modules
 
-If the imported asset is a CSS file, it will be treat a special module which exports a default `CSSStyleSheet`, as well as its code and asset url.
+If the imported asset is a CSS file, it will be treat a special module which exports a default [`CSSStyleSheet`](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet), as well as its code and asset url.
 
 ```js
 import sheet, { code, url } from './style.scss';
@@ -105,7 +118,18 @@ CSS (or SCSS) files will be transpiled and bundled as described in "[Build CSS m
 
 ### Import HTML modules
 
-Support for [HTML modules](https://github.com/dglazkov/webcomponents/blob/html-modules/proposals/HTML-Imports-and-ES-Modules.md) is provided too.
+Support for [HTML modules](https://github.com/dglazkov/webcomponents/blob/html-modules/proposals/HTML-Imports-and-ES-Modules.md) is provided too. Similar to the CSS import, it default exports a [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment), along with the code and the asset url.
+
+```js
+import fragment, { code, url } from './template.html';
+
+document.body.appendChild(fragment);
+```
+
+HTML files import will:
+* collect all referenced assets in the file (eg `<img src="batman.jpg" />`)
+* build and bundle all CSS or SCSS files as assets
+* collect and build all scripts, treating them as chunks of the source in order to share code and dependencies
 
 ### Import PO files
 
