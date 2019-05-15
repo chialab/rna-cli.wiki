@@ -70,7 +70,7 @@ export function unlisten() {}
 
 ### Dynamic imports
 
-Dynamic imports, using the `import()` statement, are collected too.
+Dynamic imports, using the `import()` statement, are collected too, generating chunks when imported file shares dependencies with the importee source.
 
 ```js
 async function listen() {
@@ -80,6 +80,16 @@ async function listen() {
 ```
 
 This a useful feature for importing code only when necessary, in an `async` way.
+
+### Web Workers
+
+RNA is able to collect [Web Worker](https://developer.mozilla.org/it/docs/Web/API/Worker) references:
+
+```js
+const worker = new Worker('./codec.js');
+```
+
+As Dynamic Imports, it will generate a chunk with shared dependencies.
 
 ### Chunking
 
