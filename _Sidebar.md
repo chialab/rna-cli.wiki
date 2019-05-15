@@ -14,7 +14,7 @@
 
 **Testing**
 
-* [E2E Testing](./E2E-Testing)
+* [Unit testing](./Unit-testing)
 * [Testing with SauceLabs](./Testing-with-SauceLabs)
 
 **Dev**
