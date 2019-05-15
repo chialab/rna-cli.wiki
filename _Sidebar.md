@@ -11,6 +11,7 @@
 * [Build JS modules](./Build-js-modules)
 * [Build CSS modules](./Build-css-modules)
 * [Build WebApps](./Build-WebApps)
+* [Build monorepo](./Build-monorepo)
 
 **Testing**
 
