@@ -18,4 +18,15 @@ Dart Sass bundles all `@import path/to/file.scss` statements, while PostCSS coll
 
 ### Module resolution
 
+Generally, CSS `@import` should reference to an URL or a local file, but RNA can also handle NPM references. This is pretty useful if you are using dependencies that need to load their own CSS and you want to avoid conflicts with `node_modules` path.
+
+```scss
+/* import the `style` field in the package.json of the dependency */
+@import '@chialab/bootstap';
+/* load a specific file of the dependency */
+@import '@chialab/bootstrap/dist/bootstrap';
+```
+
+RNA is able to check and resolve NPM dependencies during the bundle phase. When importing a style module without specifying a file, the `style` field in the dependency package.json will be used.
+
 ## Assets
