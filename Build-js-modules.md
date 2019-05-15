@@ -74,3 +74,41 @@ import { listen } from '@chialab/events/dist/esm/events.js';
 RNA is able to check and resolve NPM dependencies during the bundle phase. When importing a module without specifying a file, the first existing file matched by the fields `module`, `jsnext`, `main` and `browser` in the dependency package.json will be used. The order of the fields comes for optimisation purposes (generally, the `module` fields indicated a file with ES module syntax).
 
 ## Assets
+
+### Import images, fonts and other assets
+
+Scripts can import assets and use a reference url in order to load or manipulate the file.
+
+```js
+import IMAGE_URL from './images/batman.png';
+
+const img = new Image();
+img.src = IMAGE_URL;
+document.body.appendChild(img);
+```
+
+Rollup will copy the referenced asset in the `path/to/dist/asset` directory.
+
+### Import CSS modules
+
+### Import HTML modules
+
+### Import PO files
+
+Localisation files in `.po` format can be imported in a script. RNA collects all `.po` imported files with same name and produces a single JSON file for each name that can be used, for example, with the [i18next](https://www.i18next.com/) library.
+
+```js
+import EN from './locale/en/default.po';
+import IT from './locale/it/default.po';
+
+async getLocaleStrings() {
+    let response;
+    if (/^it\-/i.test(navigator.language) {
+        response = await fetch(IT);
+    } else {
+        response = await fetch(EN);
+    }
+
+    return await response.json();
+}
+```
