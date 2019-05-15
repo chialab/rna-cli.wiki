@@ -1,4 +1,4 @@
-A module project is indicated for JS libraries and/or NPM modules. RNA can handle tasks for linting, building and testing.
+A module project is indicated for JS libraries and/or NPM modules.
 
 ## Structure
 
@@ -43,7 +43,7 @@ A module project (generally) has the following structure in the file system:
 
 # SOURCE FILES
 /src              # The source path referenced by `package.directories.src`. IGNORED when publishing to NPM.
-  /index.js .     # The source file entry referenced by `package.lib`.
+  /index.js       # The source file entry referenced by `package.lib`.
 
 # DISTRIBUTION FILES
 /dist             # The distribution path. IGNORED in git. 
