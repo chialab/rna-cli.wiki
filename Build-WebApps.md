@@ -30,6 +30,12 @@ Collect all `<script src="..." type="text/javascript">` or inline `<script>` ele
 
 ## Modules
 
+Since [not all browsers may supports ES modules](https://caniuse.com/#feat=es6-module), `<script src="..." type="module">` elements are collected in order to generate compatible scripts without losing module capabilities, like dynamic imports.
+
+### The ES modules script
+
+### The compatible script
+
 ## Sources
 
 Collect all generic `src="..."` or `href="..."` attributes references, and copy the assets along the HTML distribution path.
