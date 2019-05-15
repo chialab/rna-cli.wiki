@@ -33,8 +33,35 @@ Collect all `<script src="..." type="text/javascript">` or inline `<script>` ele
 Since [not all browsers may supports ES modules](https://caniuse.com/#feat=es6-module), `<script src="..." type="module">` elements are collected in order to generate compatible scripts without losing module capabilities, like dynamic imports.
 
 ### The ES modules script
+A bundle of all scripts with `type="module"` will be generated using the ES module format in the `module` directory for those browsers that support the syntax, and it will be referenced in the document with a `<script src="module/index.m.js" type="module">` node.
 
 ### The compatible script
+Another bundle will be created using the [SystemJS](https://github.com/systemjs/systemjs) format in the `nomodule` directory and referenced in the HTML with a `<script type="text/javascript" nomodule="">System.import('./nomodule/index.m.js')</script>` node.
+
+Both bundles are generated with a [script build](./Build-js-modules), and collect all required assets and chunks of code. Browsers that support `type="module"` do not load scripts marked with the `nomodule` attribute. Viceversa, non modern browsers does load module scripts, fallbacking to the `nomodule` solution.
+
+**Example**
+
+in:
+```html
+<script type="module">
+    import('./math.js');
+</script>
+```
+
+out:
+```html
+<!-- browser supports ESM -->
+<script type="module" src="module/index.m.js"></script>
+
+<!-- browser does not support ESM -->
+<!-- load the SystemJS library -->
+<script type="text/javascript" src="nomodule/s.min.js" nomodule=""></script>
+<!-- load the SystemJS module -->
+<script type="text/javascript" nomodule="">
+    System.import('./nomodule/index.m.js')
+</script>
+```
 
 ## Sources
 
