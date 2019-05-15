@@ -1,6 +1,6 @@
 Welcome to the **RNA** cli wiki!
 
-RNA is a CLI for Web and NPM projects management. It collects and configures a lot of awesome tools like [Git](https://git-scm.com/), [NPM](https://www.npmjs.com/), [Editorconfig](https://editorconfig.org/), [Babel](https://babeljs.io/), [PostCSS](https://postcss.org/), [Rollup](https://rollupjs.org/), [Karma](https://karma-runner.github.io), [ESLint](https://eslint.org/), [StyleLint](https://stylelint.io/) and many others.
+RNA is a CLI for Web and NPM projects management. It collects and configures a lot of awesome tools like [Git](https://git-scm.com/), [NPM](https://www.npmjs.com/), [Editorconfig](https://editorconfig.org/), [Babel](https://babeljs.io/), [PostCSS](https://postcss.org/), [Rollup](https://rollupjs.org/), [Karma](https://karma-runner.github.io), [ESLint](https://eslint.org/), [StyleLint](https://stylelint.io/), [Lerna](https://github.com/lerna/lerna) and many others.
 
 ## Commands
 
