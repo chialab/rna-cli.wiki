@@ -12,6 +12,23 @@ Setup or update a new project, providing configurations for editorconfig, linter
 * [How to setup a WebApp project](./Setup-a-WebApp)
 * [How to setup a monorepo project](./Setup-a-monorepo)
 
+## `build`
+
+Build and bundle project files for distribution.
+
+* [Build JS modules](./Build-js-modules)
+* [Build CSS modules](./Build-css-modules)
+* [Build WebApps](./Build-WebApps)
+* [Build monorepos](./Build-monorepos)
+
 ### `lint`
 
 Run lint tasks across the projects. It uses ESLint for JavaScript and TypeScript projects and StyleLint for CSS and SCSS files, looking for `.eslintrc.yml` and `.stylelintrc.yml` in the project root and fallbacking to RNA core config files missing. Configuration files and lint runners needs to be saved in the project, in order to provide integration with your IDE (eg VS Code).
+
+### `publish`
+
+It uses Lerna to publish modules of a monorepo to NPM, creating a release tag for Git. Support for plain module is missing at the moment.
+
+### `documentate`
+
+Generate API references for a module in Markdown format, using [dts-apigen](https://github.com/chialab/dts-apigen).
