@@ -36,7 +36,7 @@ Collect all generic `src="..."` or `href="..."` attributes references, and copy 
 
 ## Icons
 
-When a `<link rel="icon" href="...">` is collected, RNA will generate all icons (starting from the referenced one) required to correctly handle favicons, added to home web apps and splashscreens, adding the requested nodes to the document. For example:
+When a `<link rel="icon" href="...">` has been collected, RNA will generate all icons (starting from the referenced one) required to correctly handle favicons, added to home web apps and splashscreens, adding the requested nodes to the document. For example:
 
 in:
 ```html
@@ -61,8 +61,28 @@ out:
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-ipadpro12.png">
 ```
 
-
-
 ## Webmanifest
+
+When a `<link rel="manifest" href="...">` has been collected, RNA will update (if the referenced file exists) or create a [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest).
+
+RNA will try to fill all missing fields using HTML metadata when available, in order to provide the more completed manifest in the output folder:
+
+* **name**: inherited from the `<title>` node in the HTML
+* **description**: inherited from the `<meta name="description">` node
+* **scope**: inherited from the `<base>` node
+* **theme**: inherited from the `<meta name="theme">` node
+* **icons**: generated from the `<link rel="icon" />` node
+* **lang**: inherited from the `<html lang="...">` attribute
+
+When the manifest has at least an icon, or this has been passed from the HTML, it will generated all necessary icons for the manifest.
+
+Once the manifest has been created or updated, the following operations will be reflected to the HTML:
+
+* if the document is missing a `<title>`, adds it using the `name` field of the manifest
+* if the document is missing a `<meta name="apple-mobile-web-app-title">` adds it using the `name` field
+* if the document is missing a `<meta name="description">`, adds it using the `description` field (if provided)
+* if the document is missing a `<base>` adds it using the `scope` field (if provided)
+* if the document is missing a `<meta name="theme">` adds it using the `theme` field (if provided)
+* if the `<html>` node is missing the `lang` attribute set it using the `lang` field
 
 ## Service Worker
