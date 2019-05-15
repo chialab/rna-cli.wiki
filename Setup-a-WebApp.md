@@ -59,7 +59,7 @@ LICENSE
 
 ## Setup
 
-To setup a module project with RNA you can run the `rna init` command with the following answers:
+To setup a WebApp project with RNA you can run the `rna init` command with the following answers:
 
 ```sh
 ~/ $ rna init module
