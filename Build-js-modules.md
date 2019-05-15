@@ -91,7 +91,21 @@ Rollup will copy the referenced asset in the `path/to/dist/asset` directory.
 
 ### Import CSS modules
 
+If the imported asset is a CSS file, it will be treat a special module which exports a default `CSSStyleSheet`, as well as its code and asset url.
+
+```js
+import sheet, { code, url } from './style.scss';
+
+console.log(sheet.constructor.name); // CSSStyleSheet
+console.log(typeof code); // string
+console.log(url); // https://localhost:3000/assets/style.css
+```
+
+CSS (or SCSS) files will be transpiled and bundled as described in "[Build CSS modules](./Build-css-modules)". Also, assets referenced via the CSS `url('...')` declaration will be collected in the Rollup bundle.
+
 ### Import HTML modules
+
+Support for [HTML modules](https://github.com/dglazkov/webcomponents/blob/html-modules/proposals/HTML-Imports-and-ES-Modules.md) is provided too.
 
 ### Import PO files
 
