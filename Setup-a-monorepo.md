@@ -6,11 +6,11 @@ A monorepo project can handle multiple NPM module packages.
 
 The package.json file is the manifest of the whole monorepo project.
 
-#### `package.workspaces`
+#### `workspaces`
 
 A list of globs that match sub-projects. The proposed value for this entry is `packages/*`.
 
-#### `package.private`
+#### `private`
 
 Monorepo projects need to be flag as private, in order to prevent unwanted publishing on the NPM registry.
 
