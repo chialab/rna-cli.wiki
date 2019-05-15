@@ -19,7 +19,7 @@ RNA adds support for TypeScript transpiling for `.ts` and `.tsx` files. It uses 
 
 [Rollup](https://rollupjs.org) is the tool used for bundling ES modules, in order to provide the less possible number of files to load in an application. It resolves dependencies, deletes unreachable code and links external assets.
 
-Rollup can target different module systems, configurable via the `--format <esm|cjs|umd|system>` option. Unless the `--bundle` flag has been passed, when using `esm` and `cjs` format, RNA will bundle only source files, keeping the NPM dependencies in order to prevent duplicates when using common packages. Otherwise, it will collect all dependencies in the bundle file.
+Rollup can target different module systems, configurable via the `--format <esm|cjs|umd|iife|system>` option. Unless the `--bundle` flag has been passed, when using `esm` and `cjs` format, RNA will bundle only source files, keeping the NPM dependencies in order to prevent duplicates when using common packages. Otherwise, it will collect all dependencies in the bundle file.
 
 ### Static imports/exports
 
@@ -57,6 +57,20 @@ This a useful feature for importing code only when necessary, in an `async` way.
 
 ### Chunking
 
+When using a target which supports module lazy import (`esm`, `cjs` and `register`), Rollup can generate chunks of code in order to prevent code duplication: if two (or more) modules, dynamically imported, share a dependency(-ies), Rollup will create a chunk with this dependency(-ies). This is a huge optimisation in order of downloaded bytes in WebApp.
+
 ### Module resolution
+
+By spec, files imported in an ES module needs to be relative, but it is common to import NPM dependencies in a NodeJS style, in order to avoid paths conflicts when the module is used as a dependency itself.
+
+```js
+// import the entry specified in the package.json of the dependency
+import { listen } from '@chialab/events';
+
+// import the given file from a dependency
+import { listen } from '@chialab/events/dist/esm/events.js';
+```
+
+RNA is able to check and resolve NPM dependencies during the bundle phase. When importing a module without specifying a file, the first existing file matched by the fields `module`, `jsnext`, `main` and `browser` in the dependency package.json will be used. The order of the fields comes for optimisation purposes (generally, the `module` fields indicated a file with ES module syntax).
 
 ## Assets
