@@ -16,8 +16,8 @@ Collect all `<link href="...">` and
   * `<link rel="preload" href="index.scss" as="style">`
 * if the referenced file is a script, it will perform a [JS build](./Build-js-modules). Examples:
   * `<link rel="preload" href="index.js" as="script">`
-* if the referenced file is a webmanifest, [check out below](#webmanifest).
 * if the referenced file is an icon, [check out below](#icons).
+* if the referenced file is a webmanifest, [check out below](#webmanifest).
 * if the referenced file is a generic asset, it will be copy along the HTML distribution path.
 
 ## Styles
@@ -32,8 +32,37 @@ Collect all `<script src="..." type="text/javascript">` or inline `<script>` ele
 
 ## Sources
 
-## Webmanifest
+Collect all generic `src="..."` or `href="..."` attributes references, and copy the assets along the HTML distribution path.
 
 ## Icons
+
+When a `<link rel="icon" href="...">` is collected, RNA will generate all icons (starting from the referenced one) required to correctly handle favicons, added to home web apps and splashscreens, adding the requested nodes to the document. For example:
+
+in:
+```html
+<link rel="icon" href="icon.png" />
+```
+
+out:
+```html
+<link rel="icon" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" sizes="192x192" href="favicon-192x192.png">
+<link rel="icon" sizes="48x48" href="favicon-48x48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-ipad.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="apple-launch-iphonex.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-iphone8.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" href="apple-launch-iphone8-plus.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-iphone5.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-ipadair.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-ipadpro10.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="apple-launch-ipadpro12.png">
+```
+
+
+
+## Webmanifest
 
 ## Service Worker
