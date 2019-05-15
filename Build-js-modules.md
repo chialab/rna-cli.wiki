@@ -6,3 +6,10 @@ RNA uses Babel to transpile unstandard ESNext syntax to the supported one of the
 Babel also converts `require` and `exports` statements to a ES modules compatible syntax, in order to be correctly consumed by Rollup bundler.
 
 All scripts will be transpiled when building JS files.
+
+### Bundling
+
+Rollup is the tool used for bundling ES modules, in order to provide the less possible number of files to load in an application. It resolves dependencies, deletes unreachable code and links external assets.
+
+Rollup can target different module systems, configurable via the `--format <esm|cjs|umd|system>` option. Unless the `--bundle` flag has been passed, when using `esm` and `cjs` format, RNA will bundle only source files, keeping the NPM dependencies in order to prevent duplicates when using common packages. Otherwise, it will collect all dependencies in the bundle file.
+
