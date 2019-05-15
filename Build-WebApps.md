@@ -86,3 +86,5 @@ Once the manifest has been created or updated, the following operations will be 
 * if the `<html>` node is missing the `lang` attribute set it using the `lang` field
 
 ## Service Worker
+
+When Web Manifest has been loaded, the RNA will check for the `serviceWorker` field. If it exists, as a final task, RNA will update (if the `serviceWorker.src` reference exists) or create a [Service Worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) file, injecting precaching for all generated outputs of the HTML bundler, using the [Workbox](https://developers.google.com/web/tools/workbox/) library.
