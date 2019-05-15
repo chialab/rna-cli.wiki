@@ -70,6 +70,9 @@ To setup a WebApp project with RNA you can run the `rna init` command with the f
 ? package > base src path: src                             # The base path for the source files
 ? package > source file entry: src/index.html              # The entry point for the module
 ? package > base test path: test                           # The base path for test specs
+? package > es module point                                # Leave empty
+? package > cjs module entry point                         # Leave empty
+? package > browser module entry point                     # Leave empty
 ? package > public path: public                            # The public path
 ? package > author: Chialab <dev@chialab.io>               # The author name of the module
 ? package > license: (MIT)                                 # The license of the module
