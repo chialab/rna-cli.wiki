@@ -12,6 +12,8 @@ RNA will also minify the final CSS code if the flag `--production` is passed.
 
 RNA uses [PostCSS](https://postcss.org/) to transpile non-standard or non supported CSS syntax for the specified target. It also convert SCSS syntax via [dart-sass](https://sass-lang.com/dart-sass). The target of the build can be specified with the `--targets '<browser list query>'` options.
 
+This task will also prefix rules when needed, useful for CSS transformation, flexbox and grid.
+
 ## Bundling
 
 Dart Sass bundles all `@import path/to/file.scss` statements, while PostCSS collects all `@import url('path/to/file.css')`. The generated CSS files will include all imported files.
@@ -30,3 +32,5 @@ Generally, CSS `@import` should reference to an URL or a local file, but RNA can
 RNA is able to check and resolve NPM dependencies during the bundle phase. When importing a style module without specifying a file, the `style` field in the dependency package.json will be used.
 
 ## Assets
+
+All file referenced by the `url('...')` statement will be collected and copied along the distribution file.
