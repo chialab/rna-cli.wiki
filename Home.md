@@ -55,7 +55,9 @@ Run unit and e2e tests in Node and Browser environments, using Mocha as test fra
 
 ### `publish`
 
-It uses Lerna to publish modules of a monorepo to NPM, creating a release tag for Git. Support for plain module is missing at the moment.
+It publishes modules of modules and monorepos NPM, creating a release tag for Git.
+
+If a `lerna.json` is found in the root of the project, it uses [lerna](https://github.com/lerna/lerna) to publish modules.
 
 [Usage](https://github.com/chialab/rna-cli/tree/master/commands/publish)
 
