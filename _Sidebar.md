@@ -13,6 +13,7 @@
 * [Build JS modules](./Build-js-modules)
 * [Build CSS modules](./Build-css-modules)
 * [Build WebApps](./Build-WebApps)
+  * [Working with local modules](./Working-with-local-modules)
 * [Build monorepo](./Build-monorepo)
 
 **Testing**
@@ -22,5 +23,4 @@
 
 **Dev**
 
-* [Working with WebApps and modules](./Working-with-WebApps-and-modules)
 * [Profiling and Debugging](./Profiling-and-Debugging)
