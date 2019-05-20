@@ -19,7 +19,7 @@ Since the bundler script is the same used to [build the source code](./Build-js-
 
 ## Run
 
-Once you have wrote a test file, you can run the suite in browser and Node instances. When no environment has been specified, RNA will run against Node and all installed browsers.
+Once you have wrote a test file, you can run the suite in browser, cloud browsers and Node instances. When no environment has been specified, RNA will run against Node and all installed browsers.
 
 ### Browser
 
@@ -30,6 +30,10 @@ Every test is launched with a clean profile, so cookies are not stored permanent
 ### Node
 
 To test Node environments, simply run the `$ rna unit test/*.spec.js --node` command.
+
+### Cloud
+
+In order to run tests in the SauceLabs cloud, please [read this article](./Testing-with-SauceLabs).
 
 ## Coverage reports
 
