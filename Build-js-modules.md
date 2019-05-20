@@ -132,6 +132,7 @@ JSON file imports are converted to plain JS objects, in order to read, traverse 
 ```js
 import DEFAULT_CONFIG from './configs/defaults.json';
 
+console.log(typeof DEFAULT_CONFIG); // "object"
 export const LANG = DEFAULT_CONFIG.lang;
 ```
 
@@ -143,7 +144,7 @@ If the imported asset is a CSS file, it will be treat a special module which exp
 import sheet, { code, url } from './style.scss';
 
 console.log(sheet.constructor.name); // CSSStyleSheet
-console.log(typeof code); // string
+console.log(typeof code); // "string"
 console.log(url); // https://localhost:3000/assets/style.css
 ```
 
