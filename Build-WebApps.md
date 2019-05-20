@@ -63,6 +63,8 @@ out:
 </script>
 ```
 
+If you want to produce only ES6 compatible bundle, you can use the `--no-legacy` flag. Otherwise, for compatible only bundle use the `--legacy` flag. In dev mode, using the `--no-legacy` flag will decrease first (and incremental) build times.
+
 ## Sources
 
 Collect all generic `src="..."` or `href="..."` attributes references, and copy the assets along the HTML distribution path.
