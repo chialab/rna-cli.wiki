@@ -1,5 +1,7 @@
 [Home](./)
 
+[Get started](./Get-started)
+
 **Setup**
 
 * [Setup a module](./Setup-a-module)
