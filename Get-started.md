@@ -8,11 +8,6 @@
 $ yarn global add @chialab/rna-cli
 ```
 
-## Usage
-```sh
-$ rna --help
-```
-
 ## Docker
 
 RNA is also available as a Docker image on the official Docker Hub.
