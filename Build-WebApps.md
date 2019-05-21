@@ -63,7 +63,9 @@ out:
 </script>
 ```
 
-If you want to produce only ES6 compatible bundle, you can use the `--no-legacy` flag. Otherwise, for compatible only bundle use the `--legacy` flag. In dev mode, using the `--no-legacy` flag will decrease first (and incremental) build times.
+**Tips**
+
+If you want to produce only ES6 compatible bundle, you can use the `--targets esmodules` flag. In dev mode, using the `--targets esmodules` flag will decrease first (and incremental) build times.
 
 ## Sources
 
