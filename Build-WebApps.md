@@ -26,7 +26,7 @@ Collect all `<style>` elements and inline `style="..."` attributes and perform a
 
 ## Scripts
 
-Collect all `<script src="..." type="text/javascript">` or inline `<script>` elements and perform the [JS transpiling task](./Build-js-modules#transpiling).
+Collect all `<script src="..." type="text/javascript">` or inline `<script>` elements and generate an UMD bundle via the [JS build task](./Build-js-modules). If can still use `import` and `export` statements in your scripts, but the bundle will result as a single file (no dynamic imports in production).
 
 ## Modules
 
