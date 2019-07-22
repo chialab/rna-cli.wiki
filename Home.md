@@ -6,10 +6,10 @@ RNA is a CLI for Web and NPM projects management. It collects and configures a l
 
 ### `init`
 
-Setup or update a new project, providing configurations for editorconfig, linters, git and npm. Project can be a NPM module, a WebApp or a monorepo of NPM modules.
+Setup or update a new project, providing configurations for editorconfig, linters, git and npm. Project can be a NPM module, a Web App or a monorepo of NPM modules.
 
 * [How to setup a module project](./Setup-a-module)
-* [How to setup a WebApp project](./Setup-a-WebApp)
+* [How to setup a Web App project](./Setup-a-WebApp)
 * [How to setup a monorepo project](./Setup-a-monorepo)
 
 [Usage](https://github.com/chialab/rna-cli/tree/master/commands/init)
@@ -22,7 +22,7 @@ Build and bundle project files for distribution.
 
 * [Build JS modules](./Build-js-modules)
 * [Build CSS modules](./Build-css-modules)
-* [Build WebApps](./Build-WebApps)
+* [Build Web Apps](./Build-WebApps)
 * [Build monorepos](./Build-monorepos)
 
 [Usage](https://github.com/chialab/rna-cli/tree/master/commands/build)
