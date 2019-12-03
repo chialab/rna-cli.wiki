@@ -7,7 +7,13 @@ $ rna build src/index.js --output dist/index.js
 
 RNA will also minify the code if the flag `--production` is passed, using [Terser](https://github.com/terser-js/terser), a JS minificator with ES6+ support.
 
-In a [module project](./Setup-a-module), RNA can automatically detect the file to build using the `lib` field in the package.json, and it will generate bundles for the `module`, `main` and `browser` fields. In a module project, running the `build` command without arguments has the same effect of:
+In a [module project](./Setup-a-module), RNA can automatically detect the file to build using the `lib` field in the package.json, and it will generate bundles for the `module`, `main` and `browser` fields.
+
+Running the `build` command in a module project
+```sh
+$ rna build
+```
+has the same effect of:
 
 ```sh
 $ rna build path/to/entry.js --output path/to/module/entry.js --format es
